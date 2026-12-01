@@ -1,5 +1,15 @@
 # Factorio Agent Bridge
 
+![The agent building a smelting cell](docs/demo.gif)
+
+*Every frame is the bridge's own `scan` output, rendered at one character per tile, while an agent builds a
+smelting cell on an iron patch: five burner drills, five feeder belts into one trunk, a furnace, an
+inserter and a chest. Recorded on a scratch map with materials granted via the `give` verb so the clip shows
+the build rather than a mining session — the honest, inventory-paid version is everything else in this
+repo.*
+
+## What it is
+
 An interface that lets an AI agent play Factorio through tool calls instead of a keyboard and mouse.
 
 A small Lua mod exposes about thirty functions over Factorio's built-in RCON — look at the world, mine,
