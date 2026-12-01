@@ -1,0 +1,10 @@
+# never commit credentials or worlds
+rcon.pass
+*.pass
+config.ini
+saves/
+*.zip
+*.log
+__pycache__/
+*.pyc
+.venv/
