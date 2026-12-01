@@ -32,8 +32,14 @@ Everything else is honest.
 
 **Server side**
 
-1. Copy this folder into the server's `mods/` directory as `magius-bridge_0.1.0/`
-   (the folder name must match `info.json`).
+1. Copy the `magius-bridge_0.1.0/` folder from this repo straight into the server's `mods/` directory.
+   Factorio requires the folder name to match `name_version` in `info.json`, which is why it is shipped
+   as a folder rather than as loose files:
+
+   ```
+   unzip -q factorio-agent-bridge.zip        # or: git clone <repo>
+   cp -r factorio-agent-bridge/magius-bridge_0.1.0 /path/to/factorio/mods/
+   ```
 2. In `config/config.ini` (or your launch flags) set the RCON password and port:
    ```ini
    [rcon]
@@ -59,6 +65,19 @@ The client is pure standard library:
 import rcon
 rc = rcon.Rcon()
 print(rc.json("state")["counts"]["transport-belt"])
+```
+
+## What is in this repo
+
+```
+factorio-agent-bridge/
+├── magius-bridge_0.1.0/     the mod — copy this folder into mods/
+│   ├── info.json
+│   └── control.lua          every remote-interface call lives here
+├── client/rcon.py           stdlib-only RCON client, env-var configured
+├── examples/first_steps.py  a runnable first session
+├── CHANGELOG.md
+└── LICENSE                  MIT
 ```
 
 ## Command reference
